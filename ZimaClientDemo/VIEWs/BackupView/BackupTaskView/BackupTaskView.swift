@@ -67,7 +67,11 @@ struct BackupTaskView: View {
         .background(
             RoundedRectangle(cornerRadius: 12)
                 .fill(.background)
-                .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 2)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(.separator, lineWidth: 0.5) // 0.5 细的边框
+                }
+//                .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
         )
         .onReceive(timerPublisher) { _ in
             // 定时器触发时，调用 task.updateTaskInfo 方法更新任务信息
