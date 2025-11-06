@@ -24,6 +24,10 @@ struct BackupTaskView: View {
     /// 控制是否展开显示任务的详细信息
     @State private var showDetails: Bool = true
     
+    /// 定时器发布者
+    /// 创建一个 Timer 发布者，每 infoRefreshInterval 秒发布一次事件
+    /// .autoconnect() 会在 View 出现时自动启动计时器，在 View 消失时自动取消连接
+    @State private var timerPublisher = Timer.publish(every: Self.infoRefreshInterval, on: .main, in: .common).autoconnect()
     
     // MARK: - Body
     
@@ -66,30 +70,32 @@ struct BackupTaskView: View {
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .fill(.background)
+                .foregroundStyle(.background)
                 .overlay {
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(.separator, lineWidth: 0.5) // 0.5 细的边框
                 }
-//                .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
+                .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
         )
-        .onReceive(timerPublisher) { _ in
-            // 定时器触发时，调用 task.updateTaskInfo 方法更新任务信息
-            // 只有当任务状态为 ongoing 时才更新
+        
+        .onReceive(timerPublisher) { inputTime in
+            // 订阅定时器发布者，每次接收到 "tick" 时执行闭包
+            // 调试：打印 Timer 触发信息
+            print("⏰ Timer fired at: \(inputTime), task status: \(task.status)")
+            
+            // 只有当任务状态为 ongoing 时才更新任务信息
             if task.status == .ongoing {
+                print("🔄 Updating task info...")
+                let oldSpeed = task.speedByMBperSec
+                let oldSize = task.destination.sizeByMB
                 task.updateTaskInfo(refreshInterval: Self.infoRefreshInterval)
+                let newSpeed = task.speedByMBperSec
+                let newSize = task.destination.sizeByMB
+                print("📊 Speed: \(oldSpeed) -> \(newSpeed), Size: \(oldSize) -> \(newSize)")
+            } else {
+                print("⏸️ Task status is not ongoing, skipping update")
             }
         }
-    }
-    
-    // MARK: - Computed Properties
-    
-    /// 定时器发布者（计算属性，事件源）
-    /// 每 infoRefreshInterval 发布事件，用于定期更新任务信息
-    /// 使用 autoconnect() 自动连接，当有订阅者时会自动开始发布
-    private var timerPublisher: Publishers.Autoconnect<Timer.TimerPublisher> {
-        Timer.publish(every: Self.infoRefreshInterval, on: .main, in: .common)
-            .autoconnect()
     }
 }
 
@@ -118,7 +124,7 @@ struct BackupTaskView: View {
         speedByMBperSec: 38.4
     )
     
-    return BackupTaskView(task: $task)
+    BackupTaskView(task: $task)
         .padding()
         .frame(width: 800)
 }
@@ -146,7 +152,7 @@ struct BackupTaskView: View {
         speedByMBperSec: 0
     )
     
-    return BackupTaskView(task: $task)
+    BackupTaskView(task: $task)
         .padding()
         .frame(width: 800)
 }
@@ -174,7 +180,7 @@ struct BackupTaskView: View {
         speedByMBperSec: 0
     )
     
-    return BackupTaskView(task: $task)
+    BackupTaskView(task: $task)
         .padding()
         .frame(width: 800)
 }

@@ -24,11 +24,11 @@ struct RoundedSquareWithSymbolView: View {
         case .completed:
             return "checkmark.circle"
         case .ongoing:
-            return "arrow.trianglehead.2.clockwise"
+            return "arrow.clockwise"
         case .paused:
             return "pause"
         case .canceled:
-            return "xmark.circle"
+            return "xmark"
         }
     }
     
@@ -55,7 +55,7 @@ struct RoundedSquareWithSymbolView: View {
         case .paused:
             return 0.5
         case .canceled:
-            return 0.45
+            return 0.42
         }
     }
     

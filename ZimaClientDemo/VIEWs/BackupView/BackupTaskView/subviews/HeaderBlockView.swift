@@ -38,14 +38,14 @@ extension BackupTaskView {
                         
                         RoundedLabelView(
                             text: taskStatusText,
-                            textColor: taskStatus == .completed ? .green : (taskStatus == .canceled ? .red : .primary.opacity(0.8))
+                            textColor: taskStatus == .completed ? .green : (taskStatus == .canceled ? .red : .primary)
                         )
                         
                         // 速度
                         if taskStatus == .ongoing {
                             RoundedLabelView(
                                 text: speedText,
-                                textColor: .primary.opacity(0.8)
+                                textColor: .primary
                             )
                         }
                     }
@@ -59,6 +59,11 @@ extension BackupTaskView {
                     Image(systemName: showDetails ? "chevron.left" : "chevron.down")
                         .font(.body)
                         .fontWeight(.medium)
+                        .frame(width: 28, height: 32)
+                        .background {
+                            Circle()
+                                .foregroundStyle(.background)
+                        }
                 }
                 .buttonStyle(.plain)
             }  // HStack

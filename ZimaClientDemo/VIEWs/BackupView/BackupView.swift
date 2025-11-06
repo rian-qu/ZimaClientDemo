@@ -29,6 +29,7 @@ struct BackupView: View {
             taskListSection
         }
         .backgroundStyle(.background.secondary)
+        
         .sheet(isPresented: $showBackupStaterSheet) {
             // 备份发起视图（Sheet）
             BackupStarterView(backupTasks: $backupTasks)

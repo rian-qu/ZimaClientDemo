@@ -91,18 +91,22 @@ class BackupTaskService {
         let taskID = task.taskID
         
         // 查找对应的初始任务（用于获取初始大小和文件数）
-        guard let initialTask = Self.fakeBackupTasks.first(where: { $0.taskID == taskID }) else {
-            // 如果找不到初始任务，直接返回
-            return
-        }
+        // 如果找不到初始任务（比如新创建的任务），则使用传入的任务本身作为初始任务
+        let initialTask = Self.fakeBackupTasks.first(where: { $0.taskID == taskID }) ?? task
         
         // 获取当前状态
+        // 如果状态存储中没有该任务，则初始化状态（使用任务的当前值）
         var currentState = taskStateStore[taskID] ?? (
             currentSpeed: task.speedByMBperSec,
             destinationSize: task.destination.sizeByMB,
             destinationFiles: task.destination.fileNumbers,
             lastUpdateTime: Date()
         )
+        
+        // 如果这是新任务，保存初始状态到存储中
+        if taskStateStore[taskID] == nil {
+            taskStateStore[taskID] = currentState
+        }
         
         let now = Date()
         let timeElapsed = now.timeIntervalSince(currentState.lastUpdateTime)

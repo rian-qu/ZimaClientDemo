@@ -73,7 +73,7 @@ struct LabelButton: View {
         case .subtle:
             return .subtleFill
         case .dangerous:
-            return .plainBackground
+            return .gray.opacity(0.001)  // 假透明（可以点击）
         case .prominent:
             return .blue // 蓝色背景（或深色背景）
         }
