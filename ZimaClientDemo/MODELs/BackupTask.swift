@@ -27,8 +27,8 @@ struct BackupTask: Identifiable {
     /// 备份任务的状态
     var status: Status
     
-    /// 是否保留文件版本
-    var doesRetainFileVersion: Bool
+    /// 是否保留文件版本（默认为 true）
+    var doesRetainFileVersion: Bool = true
     
     /// 备份速度，单位为兆字节每秒（MB/s）
     var speedByMBperSec: Double

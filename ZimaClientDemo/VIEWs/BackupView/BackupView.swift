@@ -74,16 +74,33 @@ struct BackupView: View {
     
     /// 任务列表区域
     private var taskListSection: some View {
-        ScrollView {
-            VStack(spacing: 16) {
-                // 遍历备份任务列表，每个任务使用 BackupTaskView 显示
-                ForEach($backupTasks) { $task in
-                    BackupTaskView(task: $task)
+        Group {
+            if backupTasks.isEmpty {
+                // 如果任务列表为空，显示提示文字
+                VStack {
+                    Spacer()
+                    Text("Click + to add a backup task.")
+                        .font(.callout)
+                        .foregroundColor(.secondary)
+                    Spacer()
                 }
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, 24)
+            } else {
+                // 如果任务列表不为空，显示任务列表
+                ScrollView {
+                    VStack(spacing: 16) {
+                        // 遍历备份任务列表，每个任务使用 BackupTaskView 显示
+                        // 使用反转的索引，使后添加的任务显示在上面
+                        ForEach(backupTasks.indices.reversed(), id: \.self) { index in
+                            BackupTaskView(task: $backupTasks[index])
+                        }
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 24)
+                    .padding(.top, 8)
+                }  // ScrollView
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
-            .padding(.top, 8)
         }
     }
 }

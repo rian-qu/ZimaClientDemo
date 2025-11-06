@@ -103,13 +103,26 @@ struct BackupStarterView: View {
             return
         }
         
+        // 构建目标路径：zimaBackupFolder 的路径 + "/" + source 的 title
+        // 例如："media/Zima HD/Backup" + "/" + "Holidays" = "media/Zima HD/Backup/Holidays"
+        let zimaBackupPath = FileDirectory.zimaBackupFolder.fullDirectoryName
+        let destinationPath = "\(zimaBackupPath)/\(source.title)"
+        
+        // 创建目标 FileDirectory
+        let destination = FileDirectory(
+            fullDirectoryName: destinationPath,
+            fileNumbers: 0,
+            sizeByMB: 0,
+            category: .zima,
+            availableSpaceByGB: FileDirectory.zimaBackupFolder.availableSpaceByGB
+        )
+        
         // 创建新的备份任务
         let newTask = BackupTask(
             taskID: UUID(),
             source: source,
-            destination: .zimaBackupFolder,
+            destination: destination,
             status: .ongoing,
-            doesRetainFileVersion: false,
             speedByMBperSec: Double.random(in: 20...100) // 随机初始速度
         )
         
