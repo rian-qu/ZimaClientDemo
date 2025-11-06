@@ -18,7 +18,18 @@ struct BackupTaskView: View {
     
     /// 信息刷新间隔（秒）
     /// 每隔这个时间间隔，会从后端获取最新的任务信息并更新视图
-    static let infoRefreshInterval: TimeInterval = 0.5
+    static let infoRefreshInterval: TimeInterval = 0.25
+    
+    /// 详情展开/收起的过渡动画
+    /// 用于统一管理展开和收起时的动画效果
+    static let detailsTransition: AnyTransition = .asymmetric(
+        insertion: .push(from: .top)
+            .combined(with: .opacity)
+            .combined(with: .scale),
+        removal: .move(edge: .top).animation(.easeOut)
+            .combined(with: .opacity.animation(.easeOut(duration: 0.08)))
+            .combined(with: .scale)
+    )
     
     /// 是否显示详情（私有状态）
     /// 控制是否展开显示任务的详细信息
@@ -56,6 +67,7 @@ struct BackupTaskView: View {
                         isSource: false
                     )
                 }
+                .transition(Self.detailsTransition)
                 
                 if task.status == .ongoing || task.status == .paused {
                     // 下部：底部操作栏视图
@@ -64,9 +76,11 @@ struct BackupTaskView: View {
                         doesRetainFileVersion: $task.doesRetainFileVersion,
                         taskStatus: $task.status
                     )
+                    .transition(Self.detailsTransition)
                 }
             }
         }
+        .animation(.spring(response: 0.3, dampingFraction: 0.8), value: showDetails)
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 12)
@@ -80,20 +94,9 @@ struct BackupTaskView: View {
         
         .onReceive(timerPublisher) { inputTime in
             // 订阅定时器发布者，每次接收到 "tick" 时执行闭包
-            // 调试：打印 Timer 触发信息
-            print("⏰ Timer fired at: \(inputTime), task status: \(task.status)")
-            
             // 只有当任务状态为 ongoing 时才更新任务信息
             if task.status == .ongoing {
-                print("🔄 Updating task info...")
-                let oldSpeed = task.speedByMBperSec
-                let oldSize = task.destination.sizeByMB
                 task.updateTaskInfo(refreshInterval: Self.infoRefreshInterval)
-                let newSpeed = task.speedByMBperSec
-                let newSize = task.destination.sizeByMB
-                print("📊 Speed: \(oldSpeed) -> \(newSpeed), Size: \(oldSize) -> \(newSize)")
-            } else {
-                print("⏸️ Task status is not ongoing, skipping update")
             }
         }
     }
@@ -124,9 +127,9 @@ struct BackupTaskView: View {
         speedByMBperSec: 38.4
     )
     
-    BackupTaskView(task: $task)
-        .padding()
-        .frame(width: 800)
+        BackupTaskView(task: $task)
+            .padding()
+            .frame(width: 800, height: 400, alignment: .top)
 }
 
 #Preview("已完成的备份任务") {

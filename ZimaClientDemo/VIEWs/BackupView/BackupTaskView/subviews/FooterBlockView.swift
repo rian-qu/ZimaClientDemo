@@ -66,15 +66,12 @@ extension BackupTaskView {
                 .buttonStyle(.plain)
                 .popover(isPresented: $showQuestionPopover, arrowEdge: .bottom) {
                     // Popover 内容（可以根据实际需求自定义）
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Retain file version")
-                            .font(.headline)
-                        Text("When enabled, the backup will preserve the original file versions.")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                    }
-                    .padding()
-                    .frame(width: 250)
+                    Text("When enabled, the backup will preserve the original file versions.")
+                        .font(.callout)
+                        .foregroundColor(.primary)
+                        .padding()
+                        .backgroundStyle(.ultraThickMaterial)
+                        .frame(width: 250)
                 }
             }
         }

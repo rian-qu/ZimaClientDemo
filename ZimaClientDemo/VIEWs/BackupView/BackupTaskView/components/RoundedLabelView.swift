@@ -31,7 +31,7 @@ struct RoundedLabelView: View {
             .padding(.horizontal, 8)
             .background(
                 RoundedRectangle(cornerRadius: 8) // 圆角矩形
-                    .fill(.background) // 背景色
+                    .foregroundStyle(.background) // 背景色
                     .overlay(
                         RoundedRectangle(cornerRadius: 8)
                             .stroke(.foreground.tertiary, lineWidth: 0.5) // 0.5 细的边框

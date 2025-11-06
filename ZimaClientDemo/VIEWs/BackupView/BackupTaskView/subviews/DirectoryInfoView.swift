@@ -95,7 +95,7 @@ extension BackupTaskView {
             }
             .background(
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(.subtleFill)
+                    .fill(.quaternarySystemFill)
                     .overlay {
                         RoundedRectangle(cornerRadius: 12)
                             .stroke(.separator, lineWidth: 0.5) // 0.5 细的边框

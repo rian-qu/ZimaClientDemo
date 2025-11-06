@@ -29,6 +29,8 @@ struct BackupView: View {
             taskListSection
         }
         .backgroundStyle(.background.secondary)
+        // 隐藏窗口和工具栏之间的分隔线
+        .toolbarBackground(.hidden, for: .windowToolbar)
         
         .sheet(isPresented: $showBackupStaterSheet) {
             // 备份发起视图（Sheet）

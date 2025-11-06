@@ -54,7 +54,10 @@ extension BackupTaskView {
                 Spacer()
                 
                 Button(action: {
-                    showDetails.toggle() // 点击按钮时，显示详情状态取反
+                    // 点击按钮时，显示详情状态取反，并添加动画效果
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                        showDetails.toggle()
+                    }
                 }) {
                     Image(systemName: showDetails ? "chevron.left" : "chevron.down")
                         .font(.body)

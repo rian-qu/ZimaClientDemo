@@ -71,7 +71,7 @@ struct LabelButton: View {
     private var backgroundColor: Color {
         switch style {
         case .subtle:
-            return .subtleFill
+            return .tertiarySystemFill
         case .dangerous:
             return .gray.opacity(0.001)  // 假透明（可以点击）
         case .prominent:
